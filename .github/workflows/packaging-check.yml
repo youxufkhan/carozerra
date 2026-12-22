@@ -34,3 +34,4 @@ jobs:
         with:
           name: carozerra-deb-ci
           path: packaging/dist/*.deb
+          retention-days: 1

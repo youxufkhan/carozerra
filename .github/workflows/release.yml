@@ -47,12 +47,14 @@ jobs:
         with:
           name: windows-exe
           path: dist/carozerra_*_windows_x64.exe
+          retention-days: 7
 
       - uses: actions/upload-artifact@v4
         if: always()   # most useful when the smoke test failed
         with:
           name: windows-release-smoke
           path: smoke/*.png
+          retention-days: 1
 
   build-android:
     # Same toolchain (Temurin 21) and assembleDebug step android-check.yml
@@ -84,6 +86,7 @@ jobs:
         with:
           name: android-apk
           path: android/app/build/outputs/apk/debug/carozerra_*_android.apk
+          retention-days: 7
 
   release:
     needs: [build-windows, build-android]
