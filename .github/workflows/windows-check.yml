@@ -75,9 +75,11 @@ jobs:
         with:
           name: carozerra-exe-ci
           path: dist/carozerra.exe
+          retention-days: 1
 
       - uses: actions/upload-artifact@v4
         if: always()   # the screenshots are most useful when the smoke test failed
         with:
           name: carozerra-windows-smoke
           path: smoke/*.png
+          retention-days: 1
