@@ -163,7 +163,8 @@ sudo apt install python3-pyqt6 python3-pil
 python3 carozerra.py
 ```
 
-System volume uses `wpctl` (PipeWire) with a `pactl` fallback. All 8
+System volume uses `wpctl` (PipeWire) with a `pactl` fallback, or Core Audio
+(via `pycaw`) on Windows. All 8
 animations are preloaded from `assets/` — no drag-drop or upload in the
 desktop app (that's a web-player-only feature).
 
@@ -176,7 +177,7 @@ SmartScreen warning — the binary isn't code-signed (see below).
 **Or build it yourself:**
 
 ```powershell
-pip install PyQt6 pillow pyinstaller
+pip install PyQt6 pillow pycaw pyinstaller
 python packaging/make-ico.py            # icon, generated from the faceplate art
 pyinstaller --clean --noconfirm packaging/carozerra.spec
 dist\carozerra.exe
@@ -192,9 +193,8 @@ the `.exe` to a tagged release.
 
 Why beta, not a full release:
 
-- **The volume knob does nothing.** It drives `wpctl`/`pactl`, neither of
-  which exists on Windows, so `get_volume()` returns a fixed 50 and the knob
-  turns while lying. Needs either `pycaw` or an explicit disable.
+- **The volume knob is new on Windows.** It does nothing in v1.3.0-beta.2 and
+  earlier; the fix is on `main` but not yet confirmed by hand on a real machine.
 - **The exe is unsigned**, so SmartScreen will warn, and antivirus false
   positives on PyInstaller output are common. (UPX compression is off in the
   spec for the same reason.) Code signing costs money; not done yet.

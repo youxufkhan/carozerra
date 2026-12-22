@@ -16,6 +16,7 @@ on:
     paths:
       - carozerra.py
       - decode.py
+      - tests/volume.py
       - assets/**
       - packaging/carozerra.spec
       - packaging/make-ico.py
@@ -28,6 +29,7 @@ on:
     paths:
       - carozerra.py
       - decode.py
+      - tests/volume.py
       - assets/**
       - packaging/carozerra.spec
       - packaging/make-ico.py
@@ -46,7 +48,10 @@ jobs:
           python-version: '3.12'
 
       - name: Install build deps
-        run: pip install "PyQt6==6.*" "pillow==11.*" "pyinstaller==6.*"
+        run: pip install "PyQt6==6.*" "pillow==11.*" "pycaw==20260927" "pyinstaller==6.*"
+
+      - name: Volume tests
+        run: python tests/volume.py
 
       - name: Generate icon
         run: python packaging/make-ico.py

@@ -6,7 +6,7 @@ A frameless, transparent, stereo-shaped window that plays the decoded `.lkd`
 OEL animations on the head-unit's blue screen. The stereo's own controls work:
 
   presets 1-6      switch animation
-  left knob        rotate / scroll  -> system volume (PipeWire wpctl / pactl)
+  left knob        rotate / scroll  -> system volume (wpctl / pactl; pycaw on Windows)
   right nav knob   left|right switch clip, up|down change speed
   FUNC button      toggle retro glow
   ESC (top-right)  quit
@@ -40,6 +40,11 @@ from PyQt6.QtGui import (QImage, QPixmap, QPainter, QColor, QPainterPath,
 from PyQt6.QtWidgets import QApplication, QWidget
 
 from decode import decode_lkd
+
+# deliberately unguarded: a Windows build missing pycaw should fail its smoke
+# test, not ship a volume knob that silently does nothing
+if sys.platform == "win32":
+    from pycaw.pycaw import AudioUtilities
 
 # Running from source, assets/ sits next to this file. A PyInstaller build
 # unpacks the bundled assets/ into a temp dir and points sys._MEIPASS at it,
@@ -113,12 +118,16 @@ HELP_BG = QColor(8, 12, 16, 234)          # backdrop, opaque enough to read over
 HELP_TXT = QColor(214, 226, 234)          # action descriptions
 HELP_DIM = QColor(140, 162, 176)          # footer hint
 
-# ---- system volume (PipeWire wpctl, fallback PulseAudio pactl) --------------
+# ---- system volume (Windows Core Audio; PipeWire wpctl, else PulseAudio pactl)
+# The Windows path looks the speakers up on every call so the knob follows the
+# default output device when it changes (headphones plugged in, etc.).
 _WPCTL = shutil.which("wpctl")
 _PACTL = shutil.which("pactl")
 
 def get_volume():
     try:
+        if sys.platform == "win32":
+            return int(round(AudioUtilities.GetSpeakers().volume_percent))
         if _WPCTL:
             out = subprocess.check_output([_WPCTL, "get-volume",
                                            "@DEFAULT_AUDIO_SINK@"], text=True)
@@ -134,7 +143,9 @@ def get_volume():
 def set_volume(pct):
     pct = max(0, min(100, int(pct)))
     try:
-        if _WPCTL:
+        if sys.platform == "win32":
+            AudioUtilities.GetSpeakers().volume_percent = pct
+        elif _WPCTL:
             subprocess.run([_WPCTL, "set-volume", "@DEFAULT_AUDIO_SINK@",
                             f"{pct/100:.2f}"], check=False)
         elif _PACTL:
