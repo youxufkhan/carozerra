@@ -18,6 +18,9 @@ This document outlines the planned features, requested enhancements, and future 
 
 *   **Multiple Head-Unit Skins**
     *   *Details:* Support switching the faceplate/display style — e.g. a Kenwood/Alpine green-VFD skin, an amber hi-fi VFD skin, a modern-LCD skin — alongside the existing Pioneer OEL faceplate. Motivated by a similar community gallery project ([jonaudi.xyz/units](https://www.jonaudi.xyz/units/)) and by the "Color" clip category (genuinely full-color content currently shown through the cyan-OEL cosmetic overlay it wasn't designed for) — a natural first real use case for a second skin. The web player's ↑↓ keys are reserved for switching between skins; ←→ already browse animations.
+*   **Windows Screensaver**
+    *   *Details:* Ship the Windows app as a `.scr` screensaver, requested in [#5](https://github.com/youxufkhan/carozerra/issues/5). A `.scr` is a renamed `.exe` that handles `/s` (run), `/p` (preview) and `/c` (settings). Needs a fullscreen mode that exits on mouse or keyboard input, multi-monitor support, and a small settings window to pick clips.
+    *   *Open question:* show the whole faceplate, or just the blue display filling the monitor? Asked in the issue.
 *   **Additional Linux Distributions**
     *   *Details:* Expand Linux packaging beyond just the current Debian (`.deb`) releases. Look into supporting Arch, RPM-based distros, or universal formats like Flatpak/AppImage.
 *   **Reverse-Engineer the `.lka` Container Format**
