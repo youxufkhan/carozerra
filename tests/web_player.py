@@ -88,6 +88,17 @@ class WebPlayer(unittest.TestCase):
         self.page.get_by_role('button', name='View animation', exact=True).click()
         expect(self.page.locator('#scrub')).to_have_value('17')
 
+    def test_mobile_export_panel_is_clickable_over_the_page_below(self):
+        for size in [(390, 844), (740, 360)]:
+            with self.subTest(size=size):
+                self.page.set_viewport_size({'width': size[0], 'height': size[1]})
+                self.page.locator('#export summary').click()
+                with self.page.expect_download() as download:
+                    self.page.locator('#expGif').click(timeout=4000)
+                self.assertTrue(download.value.suggested_filename.endswith('.gif'))
+                expect(self.page.locator('#expStatus')).to_have_text('GIF saved.')
+                self.page.locator('#export summary').click()
+
     def test_only_visible_category_fetches_and_viewports_fit(self):
         urls = self.page.evaluate("performance.getEntriesByType('resource').filter(r=>r.name.includes('/clips/')).map(r=>r.name)")
         self.assertFalse(any('/still_' in u or '/color_' in u or '/meter_' in u or '/alt_bgv' in u for u in urls), urls)
@@ -213,6 +224,118 @@ class WebPlayer(unittest.TestCase):
         self.page.get_by_text('Playback settings', exact=True).click()
         for selector in ['#fps', '#scrub', 'label[for="fx"]']:
             self.assertGreaterEqual(self.page.locator(selector).bounding_box()['height'], 44, selector)
+
+    def press_photo(self, x, y):
+        """Click a point given in photo pixels, wherever the 3D pose puts it."""
+        spot = self.page.locator('#hotspots button').evaluate_all("""(els, [x, y]) => {
+          const hit = els.findIndex(e => {
+            const l = parseFloat(e.style.left) * 16, t = parseFloat(e.style.top) * 5.03;
+            return x > l && x < l + parseFloat(e.style.width) * 16 && y > t && y < t + parseFloat(e.style.height) * 5.03;
+          });
+          return hit;
+        }""", [x, y])
+        self.assertGreaterEqual(spot, 0)
+        self.page.locator('#hotspots button').nth(spot).click()
+
+    def test_stereo_buttons_drive_the_player(self):
+        meta = self.page.locator('#meta')
+        self.press_photo(742, 411)  # preset 3
+        expect(meta).to_contain_text('movie3.lkd')
+        self.press_photo(1433, 252)  # nav right
+        expect(meta).to_contain_text('movie4.lkd')
+        self.press_photo(1301, 252)  # nav left
+        expect(meta).to_contain_text('movie3.lkd')
+        self.press_photo(1367, 186)  # nav up
+        expect(self.page.locator('#fpsv')).to_have_text('17 fps')
+        self.press_photo(1367, 252)  # nav centre
+        expect(self.page.locator('#play')).to_have_accessible_name('Play')
+        self.press_photo(1195, 301)  # FUNC
+        expect(self.page.locator('#fx')).not_to_be_checked()
+        self.press_photo(150, 362)  # SRC
+        expect(meta).to_contain_text('alt_bgv1.lkd')
+        self.press_photo(1195, 210)  # AUDIO
+        expect(meta).to_contain_text('meter_level01.lkd')
+
+    def test_left_knob_turns_through_frames(self):
+        self.page.locator('#play').click()
+        self.page.evaluate("document.querySelector('#scrub').value = 0; document.querySelector('#scrub').dispatchEvent(new Event('input'))")
+        knob = self.page.locator('#hotspots button').last
+        knob.hover()
+        self.page.wait_for_timeout(900)
+        box = knob.bounding_box()
+        cx, cy, r = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2, box['width'] * .35
+        self.page.mouse.move(cx + r, cy)
+        self.page.mouse.down()
+        self.page.mouse.move(cx + r * .7, cy + r * .7, steps=6)
+        self.page.mouse.move(cx, cy + r, steps=6)
+        self.page.mouse.up()
+        frame = int(self.page.locator('#scrub').input_value())
+        self.assertTrue(10 <= frame <= 20, frame)  # a quarter turn is 15 frames
+
+    def test_player_works_without_webgl(self):
+        self.page.add_init_script("const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}")
+        self.page.reload()
+        self.page.wait_for_function("document.querySelector('#meta').textContent.includes('movie1.lkd')")
+        expect(self.page.locator('#face')).to_be_visible()
+        self.press_photo(630, 411)
+        expect(self.page.locator('#meta')).to_contain_text('movie2.lkd')
+
+    def test_reduced_motion_starts_paused(self):
+        self.page.emulate_media(reduced_motion='reduce')
+        self.page.reload()
+        self.page.wait_for_function("document.querySelector('#meta').textContent.includes('movie1.lkd')")
+        expect(self.page.locator('#play')).to_have_accessible_name('Play')
+        self.page.wait_for_timeout(300)
+        expect(self.page.locator('#scrub')).to_have_value('0')
+
+    def test_reduced_motion_keeps_the_stereo_still(self):
+        self.page.emulate_media(reduced_motion='reduce')
+        self.page.reload()
+        expect(self.page.locator('#meta')).to_contain_text('movie1.lkd')
+        pose = lambda: self.page.locator('#rig').evaluate('e => e.style.transform')
+        self.page.wait_for_function("document.querySelector('#rig').style.transform")
+        before = pose()
+        self.page.mouse.move(200, 300)
+        self.page.mouse.move(900, 500)
+        self.page.wait_for_timeout(300)
+        self.assertEqual(pose(), before)
+
+    def test_light_follows_the_clip_after_returning_from_the_gallery(self):
+        self.page.locator('.chip', has_text='Diverdolphins').click()
+        expect(self.page.locator('#meta')).to_contain_text('alt_diverdolphins.lkd')
+        self.page.evaluate('scrollTo(0, 0)')
+        # A grey clip gives grey light: no channel far above another.
+        self.page.wait_for_function("""() => {
+          const c = document.querySelector('#pool').style.getPropertyValue('--lamp').split(' ').map(Number);
+          return c.length === 3 && Math.max(...c) - Math.min(...c) < 40;
+        }""", timeout=4000)
+
+    def test_keyboard_focus_survives_export_and_category_change(self):
+        self.page.get_by_text('Export', exact=True).click()
+        self.page.locator('#expGif').focus()
+        with self.page.expect_download(timeout=30000):
+            self.page.keyboard.press('Enter')
+            expect(self.page.locator('#expBar')).to_be_visible()
+            expect(self.page.locator('#export summary')).to_be_focused()
+        expect(self.page.locator('#expGif')).to_be_focused()
+        expect(self.page.locator('#expStatus')).to_have_text('GIF saved.')
+        self.page.keyboard.press('Escape')
+        self.page.locator('#files button').last.click()
+        expect(self.page.locator('#meta')).to_contain_text('alt_wrc.lkd')
+        self.page.keyboard.press('ArrowRight')
+        expect(self.page.locator('#meta')).to_contain_text('alt_bgv1.lkd')
+        self.assertTrue(self.page.evaluate("document.querySelector('#files').contains(document.activeElement)"))
+
+    def test_files_can_be_dropped_anywhere(self):
+        handled = self.page.evaluate("""() => {
+          const dt = new DataTransfer();
+          dt.items.add(new File(['bad'], 'dropped.lkd'));
+          const e = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: dt});
+          document.querySelector('.site-header').dispatchEvent(e);
+          return e.defaultPrevented;
+        }""")
+        self.assertTrue(handled)
+        expect(self.page.locator('#status')).to_contain_text('dropped.lkd')
 
 
 if __name__ == '__main__':

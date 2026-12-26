@@ -109,10 +109,16 @@ The 300×250 unit is unused. Browser checks mock ad scripts, so they do not
 generate live ad impressions. Verify actual delivery and impression reporting
 on the production domain after deployment.
 
-The web player uses a graphite and silver palette with locally hosted IBM Plex
-Sans. On phones, it opens with an enlarged animation view; **View full stereo**
-switches to the faceplate without restarting playback. Speed, glow, and frame
-scrubbing are under **Playback settings**, and **Export** offers GIF and WebM.
+The page is a dark studio lit by the clip: `web/scene.js` relights the stereo
+photo in WebGL from the frame on its display, and falls back to a plain photo
+without WebGL. These controls on the stereo work: presets 1–6 play the first
+six clips of the current category, SRC moves to the next category, AUDIO opens
+the level meters, FUNC toggles the glow, OPEN loads a file, the left knob steps
+through frames, and the right ring changes clip and speed. On phones the
+display is enlarged first; **View full stereo** shows the whole faceplate
+without restarting playback. Speed, glow, and frame scrubbing are under
+**Playback settings**, and **Export** offers GIF and WebM. With reduced motion
+turned on, clips start paused.
 
 After changing bundled clips, regenerate the committed gallery posters with
 `python3 packaging/build-web-previews.py` (requires Pillow). The fonts and their
@@ -360,6 +366,8 @@ usable in freeware software with credit — terms in
 carozerra/
 ├── web/                # Cloudflare Pages player — decodes .lkd fully client-side
 │   ├── index.html
+│   ├── scene.js          # WebGL light pass and 3D tilt for the stereo photo
+│   ├── key.webp          # blank metal button cap for the transport keys (AI-generated)
 │   ├── pioneer.webp      # WebP copy of assets/pioneer.png (the page's LCP image)
 │   └── gifenc.esm.js     # vendored GIF encoder (mattdesl/gifenc, MIT) used by GIF export
 ├── carozerra.py         # Linux desktop visualizer (PyQt6)

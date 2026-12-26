@@ -1,4 +1,5 @@
 import { GIFEncoder, quantize, applyPalette } from "./gifenc.esm.js";
+import { createScene } from "./scene.js";
 
 // Bundled clip names, grouped for browsing. Animation data loads on demand.
 // "movie1-10"/"6-10" etc. are the original 8 shipped with the desktop app; everything
@@ -109,12 +110,15 @@ const sctx = sc.getContext("2d"),
 sctx.imageSmoothingEnabled = false;
 gctx.imageSmoothingEnabled = false;
 
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const scene = createScene({ reduced: reducedMotion });
+
 let strip = null,
   FW = 256,
   FH = 64,
   N = 60,
   cur = 0,
-  playing = true,
+  playing = !reducedMotion.matches,
   fps = 16,
   lastT = 0,
   currentName = null;
@@ -134,6 +138,7 @@ async function decodeLKD(buf) {
   );
   if (magic !== "zLKD") throw new Error("not a zLKD file");
   const frameCount = u32(dv, 16);
+  if (!frameCount) throw new Error("no frames");
   const ds = new DecompressionStream("gzip");
   const tarBuf = await new Response(
     new Blob([buf.slice(20)]).stream().pipeThrough(ds),
@@ -189,9 +194,28 @@ function draw() {
   gctx.drawImage(strip, 0, sy, FW, FH, 0, 0, FW, FH);
   $("#scrub").value = cur;
   $("#scrubv").textContent = `${cur} / ${N - 1}`;
+  if (scene.visible) scene.light(sc);
+  chipEls[currentName]?.drawLive?.();
 }
+
+function seek(frame) {
+  cur = ((frame % N) + N) % N;
+  playing = false;
+  updatePlayButton();
+  draw();
+}
+
+// Slow loads get a message; fast ones never flash it.
+let statusTimer = 0;
+function say(text, delay = 0) {
+  clearTimeout(statusTimer);
+  if (delay) statusTimer = setTimeout(() => ($("#status").textContent = text), delay);
+  else $("#status").textContent = text;
+}
+
 function tick(ts) {
   requestAnimationFrame(tick);
+  scene.step(ts);
   if (!playing || !strip) return;
   if (ts - lastT >= 1000 / fps) {
     lastT = ts;
@@ -211,11 +235,12 @@ function useStrip(canvas, frameCount, name) {
   sctx.imageSmoothingEnabled = gctx.imageSmoothingEnabled = false;
   cur = 0;
   $("#scrub").max = N - 1;
-  $("#meta").textContent = `${name} · ${FW} × ${FH} · ${N} frames`;
+  $("#meta").textContent = `${name}\u00a0· ${FW}\u00a0×\u00a0${FH}\u00a0· ${N}\u00a0frames`;
   $("#currentTitle").textContent = prettyName(name);
   oel.setAttribute("aria-label", `${prettyName(name)} animation`);
-  $("#status").textContent = "";
+  say("");
   setActiveChip(name);
+  scene.sweep();
   draw();
 }
 
@@ -225,14 +250,12 @@ async function loadBuf(buf, name) {
     loaded[name] = { canvas, frameCount, category: categoryOf(name) };
     return true;
   } catch (e) {
-    $("#status").textContent =
-      "Could not open " +
-      name +
-      ": " +
-      e.message +
-      (typeof DecompressionStream === "undefined"
-        ? " (browser lacks DecompressionStream — use Chrome/Firefox)"
-        : "");
+    console.warn(`Could not open ${name}:`, e);
+    say(
+      typeof DecompressionStream === "undefined"
+        ? `Could not open ${name}. This browser cannot unpack .lkd files; try a current version of Chrome, Edge, Firefox or Safari.`
+        : `Could not open ${name}. It is damaged or not an .lkd animation. Try another file.`,
+    );
     return false;
   }
 }
@@ -257,7 +280,8 @@ async function loadFile(file, seq) {
       }
     }
   } catch (err) {
-    $("#status").textContent = `Could not open ${file.name}: ${err.message}`;
+    console.warn(err);
+    say(`Could not read ${file.name}. Check that the file still exists, then try again.`);
   }
 }
 
@@ -291,7 +315,7 @@ async function selectClip(name) {
   if (exportBusy) return;
   const seq = ++selectSeq;
   requestedName = name;
-  $("#status").textContent = `Loading ${prettyName(name)}…`;
+  say(`Loading ${prettyName(name)}…`, 400);
   try {
     const L = await ensureLoaded(name);
     if (seq !== selectSeq || exportBusy) return;
@@ -299,8 +323,8 @@ async function selectClip(name) {
   } catch (err) {
     if (seq === selectSeq) {
       requestedName = currentName;
-      $("#status").textContent =
-        `Could not load ${name}: ${err.message}. Choose another clip or try again.`;
+      console.warn(err);
+      say(`Could not load ${prettyName(name)}. Check your connection and try again, or choose another clip.`);
       setActiveChip(currentName);
     }
   }
@@ -320,6 +344,7 @@ const chipEls = {};
 function setActiveChip(active) {
   for (const [n, el] of Object.entries(chipEls)) {
     const selected = n === active;
+    if (!selected && el.classList.contains("active")) el.stopLive?.();
     el.classList.toggle("active", selected);
     el.setAttribute("aria-pressed", String(selected));
     el.querySelector(".playing-tag").hidden = !selected;
@@ -350,7 +375,6 @@ function makeChip(name) {
   tag.hidden = true;
   cap.append(label, tag);
   cv.setAttribute("aria-hidden", "true");
-  el.setAttribute("aria-label", `${prettyName(name)} (${name})`);
   el.append(cv, cap);
   el.onclick = () => selectClip(name);
   return el;
@@ -454,6 +478,16 @@ function hydrateChip(el) {
     }
     drawPoster();
   }
+  // The playing tile mirrors the display.
+  el.drawLive = () => {
+    if (raf || !strip) return;
+    if (cv.width !== FW || cv.height !== FH) {
+      cv.width = FW;
+      cv.height = FH;
+    }
+    ctx.drawImage(sc, 0, 0);
+  };
+  el.stopLive = drawPoster;
   el.onmouseenter = startPreview;
   el.onfocus = startPreview;
   el.onmouseleave = stopPreview;
@@ -525,7 +559,10 @@ function navigateClip(delta) {
   const i = names.indexOf(requestedName || currentName);
   const name = names[(Math.max(0, i) + delta + names.length) % names.length];
   const category = loaded[name]?.category || categoryOf(name);
+  // Keep keyboard focus in the gallery when its tiles are rebuilt.
+  const inGallery = $("#files").contains(document.activeElement);
   if (category !== browsedCategory) showCategory(category);
+  if (inGallery) chipEls[name]?.focus();
   selectClip(name);
 }
 
@@ -611,12 +648,32 @@ function setExportBusy(busy) {
     document.querySelectorAll(selector).forEach((el) => (el.disabled = busy));
   }
   $("#expWebm").disabled = busy || !webmSupported;
+  $("#expBar").hidden = !busy;
+  $("#expBar").value = 0;
   $("#files").setAttribute("aria-busy", String(busy));
 }
 
+// Buttons are disabled while exporting, which would drop focus to the page.
+// Park it on the open Export summary and hand it back afterwards.
+async function runExport(button, job) {
+  if (exportBusy || !strip) return;
+  const status = $("#expStatus");
+  const focused = document.activeElement === button;
+  if (focused) $("#export summary").focus();
+  try {
+    await job();
+  } catch (e) {
+    console.error(e);
+    status.textContent = "The export did not finish. Try again, or use the other format.";
+    setExportBusy(false);
+  }
+  if (focused && document.activeElement === $("#export summary")) button.focus();
+}
+
 async function exportGif() {
-  if (!strip) return;
   setExportBusy(true);
+  $("#expBar").max = N * 2;
+  $("#expStatus").textContent = "Making your GIF…";
   try {
     const glowOn = $("#fx").checked,
       stem = (currentName || "clip").replace(/\.lkd$/i, "");
@@ -633,7 +690,7 @@ async function exportGif() {
     for (let i = 0; i < N; i++) {
       bakeFrame(bakeCtx, i, glowOn, scale);
       frames.push(bakeCtx.getImageData(0, 0, outW, outH).data);
-      $("#expStatus").textContent = `encoding… ${i + 1}/${N}`;
+      $("#expBar").value = i + 1;
       await new Promise((r) => requestAnimationFrame(r));
     }
 
@@ -653,7 +710,8 @@ async function exportGif() {
     for (let i = 0; i < frames.length; i++) {
       const index = applyPalette(frames[i], palette);
       gif.writeFrame(index, outW, outH, { palette, delay, repeat: 0 });
-      $("#expStatus").textContent = `writing… ${i + 1}/${N}`;
+      $("#expBar").value = N + i + 1;
+      await new Promise((r) => setTimeout(r)); // keep the page responsive
     }
     gif.finish();
     downloadBlob(
@@ -674,15 +732,10 @@ function pickWebmMime() {
 }
 
 async function exportWebm() {
-  if (!strip) return;
   const mime = pickWebmMime();
-  if (!mime) {
-    $("#expStatus").textContent =
-      "⚠ WebM recording not supported in this browser";
-    return;
-  }
-
   setExportBusy(true);
+  $("#expBar").max = N;
+  $("#expStatus").textContent = "Recording your WebM…";
   const wasPlaying = playing;
   playing = false;
   try {
@@ -713,8 +766,7 @@ async function exportWebm() {
       let recCur = 0;
       const step = () => {
         recCur++;
-        $("#expStatus").textContent =
-          `recording… ${(recCur / fps).toFixed(1)}s`;
+        $("#expBar").value = recCur;
         if (recCur >= N) {
           setTimeout(() => {
             rec.stop();
@@ -750,18 +802,8 @@ if (!webmSupported) {
   $("#webmSupport").textContent =
     "WebM is unavailable in this browser. Use GIF instead.";
 }
-$("#expGif").onclick = () =>
-  exportGif().catch((e) => {
-    console.error(e);
-    $("#expStatus").textContent = "⚠ export failed: " + e.message;
-    setExportBusy(false);
-  });
-$("#expWebm").onclick = () =>
-  exportWebm().catch((e) => {
-    console.error(e);
-    $("#expStatus").textContent = "⚠ export failed: " + e.message;
-    setExportBusy(false);
-  });
+$("#expGif").onclick = (e) => runExport(e.currentTarget, exportGif);
+$("#expWebm").onclick = (e) => runExport(e.currentTarget, exportWebm);
 
 function updatePlayButton() {
   $("#playLabel").textContent = playing ? "Pause" : "Play";
@@ -776,12 +818,7 @@ $("#fps").oninput = (e) => {
   $("#fpsv").textContent = fps + " fps";
 };
 $("#fx").onchange = (e) => oel.classList.toggle("fx", e.target.checked);
-$("#scrub").oninput = (e) => {
-  cur = +e.target.value;
-  playing = false;
-  updatePlayButton();
-  draw();
-};
+$("#scrub").oninput = (e) => seek(+e.target.value);
 $("#previous").onclick = () => navigateClip(-1);
 $("#next").onclick = () => navigateClip(1);
 $("#viewToggle").onclick = (e) => {
@@ -789,8 +826,115 @@ $("#viewToggle").onclick = (e) => {
   e.currentTarget.querySelector("span").textContent = full
     ? "View animation"
     : "View full stereo";
-  e.currentTarget.setAttribute("aria-pressed", String(full));
+  scene.aim();
 };
+
+// ---- the stereo's own controls ----------------------------------------------
+// Pointer targets over the photo, in photo pixels. They are hidden from the
+// accessibility tree because each one repeats a labelled control on the page.
+const setSpeed = (d) => {
+  const el = $("#fps");
+  el.value = +el.value + d;
+  el.dispatchEvent(new Event("input"));
+};
+const goCategory = (cat) => {
+  showCategory(cat);
+  const first = categories().find(([c]) => c === cat)[1][0];
+  selectClip(first);
+};
+const NAV_R = 92; // right knob face
+const CONTROLS = [
+  ...[520, 630, 742, 852, 960, 1072].map((x, i) => ({
+    x, y: 405, w: 104, h: 62, press: [x, 411, 46, 11],
+    hint: `Preset ${i + 1}: clip ${i + 1} in this category`,
+    run: () => {
+      const name = categories().find(([c]) => c === browsedCategory)?.[1][i];
+      if (name) selectClip(name);
+    },
+  })),
+  { x: 1195, y: 210, w: 84, h: 78, press: [1195, 210, 20, 15], hint: "Audio: level meters", run: () => goCategory("Level Meters") },
+  { x: 1195, y: 301, w: 84, h: 78, press: [1195, 301, 20, 15], hint: "Func: retro glow on or off", run: () => $("#fx").click() },
+  { x: 1414, y: 104, w: 72, h: 62, press: [1414, 104, 21, 21], hint: "Open: your own .lkd files", run: () => $("#file").click() },
+  {
+    x: 150, y: 362, w: 96, h: 84, press: [150, 362, 46, 34], hint: "Source: next category",
+    run: () => {
+      const cats = categories().map(([c]) => c);
+      goCategory(cats[(cats.indexOf(browsedCategory) + 1) % cats.length]);
+    },
+  },
+  {
+    x: 1452, y: 362, w: 92, h: 84, press: [1452, 362, 46, 34], hint: "Entertainment: go to all animations",
+    run: () => $("#collectionTitle").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" }),
+  },
+  { x: 1367, y: 252, w: 70, h: 70, round: true, hint: "Play or pause", run: () => $("#play").click() },
+  { x: 1367 - 66, y: 252, w: 62, h: 84, press: [1303, 252, 12, 12], hint: "Previous animation", run: () => navigateClip(-1) },
+  { x: 1367 + 66, y: 252, w: 62, h: 84, press: [1431, 252, 12, 12], hint: "Next animation", run: () => navigateClip(1) },
+  { x: 1367, y: 252 - 66, w: 84, h: 62, press: [1367, 186, 12, 12], hint: "Faster", run: () => setSpeed(1) },
+  { x: 1367, y: 252 + 66, w: 84, h: 62, press: [1367, 319, 12, 12], hint: "Slower", run: () => setSpeed(-1) },
+  { x: 242, y: 251, w: 212, h: 212, round: true, jog: true, hint: "Turn to move through the frames" },
+];
+const hotspots = $("#hotspots"),
+  hint = $("#hint"),
+  restingHint = hint.innerHTML;
+for (const c of CONTROLS) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.tabIndex = -1;
+  if (c.round) b.className = "round";
+  b.style.cssText = `left:${((c.x - c.w / 2) / 1600) * 100}%;top:${((c.y - c.h / 2) / 503) * 100}%;width:${(c.w / 1600) * 100}%;height:${(c.h / 503) * 100}%`;
+  b.onpointerenter = () => (hint.textContent = c.hint);
+  b.onpointerleave = () => {
+    hint.innerHTML = restingHint;
+    scene.setPress(null);
+  };
+  if (c.jog) addJog(b);
+  else {
+    b.onpointerdown = () => c.press && scene.setPress(c.press);
+    b.onpointerup = b.onpointercancel = () => scene.setPress(null);
+    b.onclick = () => {
+      if (!exportBusy) c.run();
+    };
+  }
+  hotspots.append(b);
+}
+hotspots.onpointerenter = () => scene.engage(true);
+hotspots.onpointerleave = () => scene.engage(false);
+
+// Jog wheel: 6 degrees of turn is one frame.
+function addJog(el) {
+  const STEP = Math.PI / 30;
+  let last = null,
+    carry = 0;
+  const angle = (e) => {
+    const r = el.getBoundingClientRect();
+    return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
+  };
+  const turn = (d) => {
+    if (exportBusy || !strip) return;
+    scene.turn(d);
+    carry += d;
+    const frames = Math.trunc(carry / STEP);
+    if (frames) {
+      carry -= frames * STEP;
+      seek(cur + frames);
+    }
+  };
+  el.style.touchAction = "none";
+  el.onpointerdown = (e) => {
+    el.setPointerCapture(e.pointerId);
+    last = angle(e);
+  };
+  el.onpointermove = (e) => {
+    if (last === null) return;
+    const a = angle(e);
+    let d = a - last;
+    if (d > Math.PI) d -= 2 * Math.PI;
+    if (d < -Math.PI) d += 2 * Math.PI;
+    last = a;
+    turn(d);
+  };
+  el.onpointerup = el.onpointercancel = el.onlostpointercapture = () => (last = null);
+}
 
 // ←/→ step through the gallery. ↑/↓ are reserved for prev/next unit skin (ROADMAP) —
 // unimplemented until more than one faceplate exists.
@@ -966,11 +1110,13 @@ clog.onclick = (e) => {
 }; // backdrop only, not the sheet
 clog.addEventListener("close", () => $("#clogOpen").focus());
 // Close after the link navigates: hiding it mid-click cancels the jump.
+// The Export panel stays open while it reports progress.
+const pinned = (details) => exportBusy && details.id === "export";
 $("[data-close-menu]").onclick = () =>
   setTimeout(() => ($("#mobileMenu").open = false));
 for (const details of document.querySelectorAll("details")) {
   details.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+    if (e.key === "Escape" && !pinned(details)) {
       details.open = false;
       details.querySelector("summary").focus();
       e.preventDefault();
@@ -979,14 +1125,19 @@ for (const details of document.querySelectorAll("details")) {
   details.addEventListener("toggle", () => {
     if (details.open) {
       document.querySelectorAll("details").forEach((other) => {
-        if (other !== details) other.open = false;
+        if (other !== details && !pinned(other)) other.open = false;
+      });
+      // On phones the panel opens below the fold; bring it into view.
+      details.querySelector(".popover")?.scrollIntoView({
+        block: "nearest",
+        behavior: reducedMotion.matches ? "auto" : "smooth",
       });
     }
   });
 }
 document.addEventListener("click", (e) => {
   for (const details of document.querySelectorAll("details[open]"))
-    if (!details.contains(e.target)) details.open = false;
+    if (!details.contains(e.target) && !pinned(details)) details.open = false;
 });
 
 const drop = $("#drop"),
@@ -1004,20 +1155,34 @@ async function loadFiles(files) {
   fileInput.value = "";
 }
 fileInput.onchange = (e) => loadFiles([...e.target.files]);
-["dragover", "dragenter"].forEach((ev) =>
-  drop.addEventListener(ev, (e) => {
-    e.preventDefault();
-    drop.classList.add("over");
-  }),
-);
-["dragleave", "drop"].forEach((ev) =>
-  drop.addEventListener(ev, (e) => {
-    e.preventDefault();
-    drop.classList.remove("over");
-  }),
-);
-drop.addEventListener("drop", (e) => loadFiles([...e.dataTransfer.files]));
+// Files can be dropped anywhere on the page.
+const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+let dragDepth = 0;
+addEventListener("dragenter", (e) => {
+  if (!hasFiles(e)) return;
+  dragDepth++;
+  document.body.classList.add("dropping");
+  drop.classList.add("over");
+});
+addEventListener("dragover", (e) => {
+  if (hasFiles(e)) e.preventDefault();
+});
+const endDrag = () => {
+  dragDepth = 0;
+  document.body.classList.remove("dropping");
+  drop.classList.remove("over");
+};
+addEventListener("dragleave", (e) => {
+  if (hasFiles(e) && --dragDepth <= 0) endDrag();
+});
+addEventListener("drop", (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  endDrag();
+  loadFiles([...e.dataTransfer.files]);
+});
 
+updatePlayButton();
 requestAnimationFrame(tick);
 
 // paint the gallery immediately, then fetch only the first clip — the rest

@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T11:36:04+00:00",
+  "title": "Design System: Carozerra",
+  "extensions": {
+    "colorMeta": {
+      "studio": {
+        "role": "neutral",
+        "displayName": "Oxblood Black",
+        "canonical": "#17070b",
+        "tonalRamp": [
+          "oklch(15% 0.015 4)",
+          "oklch(26% 0.022 4)",
+          "oklch(38% 0.028 4)",
+          "oklch(49% 0.030 4)",
+          "oklch(61% 0.030 4)",
+          "oklch(72% 0.027 4)",
+          "oklch(84% 0.018 4)",
+          "oklch(95% 0.007 4)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Oxblood Panel",
+        "canonical": "#2b1015",
+        "tonalRamp": [
+          "oklch(15% 0.023 10)",
+          "oklch(26% 0.034 10)",
+          "oklch(38% 0.043 10)",
+          "oklch(49% 0.045 10)",
+          "oklch(61% 0.045 10)",
+          "oklch(72% 0.041 10)",
+          "oklch(84% 0.027 10)",
+          "oklch(95% 0.011 10)"
+        ]
+      },
+      "panel-hover": {
+        "role": "neutral",
+        "displayName": "Lit Panel",
+        "canonical": "#3d181e",
+        "tonalRamp": [
+          "oklch(15% 0.029 12)",
+          "oklch(26% 0.044 12)",
+          "oklch(38% 0.055 12)",
+          "oklch(49% 0.058 12)",
+          "oklch(61% 0.058 12)",
+          "oklch(72% 0.053 12)",
+          "oklch(84% 0.035 12)",
+          "oklch(95% 0.015 12)"
+        ]
+      },
+      "backlight": {
+        "role": "neutral",
+        "displayName": "Backdrop Red",
+        "canonical": "#7a2a22",
+        "tonalRamp": [
+          "oklch(15% 0.057 29)",
+          "oklch(26% 0.085 29)",
+          "oklch(38% 0.108 29)",
+          "oklch(49% 0.113 29)",
+          "oklch(61% 0.113 29)",
+          "oklch(72% 0.102 29)",
+          "oklch(84% 0.068 29)",
+          "oklch(95% 0.028 29)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Dark Garnet",
+        "canonical": "#55262b",
+        "tonalRamp": [
+          "oklch(15% 0.035 15)",
+          "oklch(26% 0.052 15)",
+          "oklch(38% 0.066 15)",
+          "oklch(49% 0.070 15)",
+          "oklch(61% 0.070 15)",
+          "oklch(72% 0.063 15)",
+          "oklch(84% 0.042 15)",
+          "oklch(95% 0.017 15)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "canonical": "#f7e6da",
+        "tonalRamp": [
+          "oklch(15% 0.012 58)",
+          "oklch(26% 0.018 58)",
+          "oklch(38% 0.023 58)",
+          "oklch(49% 0.025 58)",
+          "oklch(61% 0.025 58)",
+          "oklch(72% 0.022 58)",
+          "oklch(84% 0.015 58)",
+          "oklch(95% 0.006 58)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Dusty Skin",
+        "canonical": "#d3b3a5",
+        "tonalRamp": [
+          "oklch(15% 0.021 45)",
+          "oklch(26% 0.032 45)",
+          "oklch(38% 0.040 45)",
+          "oklch(49% 0.042 45)",
+          "oklch(61% 0.042 45)",
+          "oklch(72% 0.038 45)",
+          "oklch(84% 0.025 45)",
+          "oklch(95% 0.011 45)"
+        ]
+      },
+      "display": {
+        "role": "primary",
+        "displayName": "Display Cyan",
+        "canonical": "#35d5e6",
+        "tonalRamp": [
+          "oklch(15% 0.063 206)",
+          "oklch(26% 0.095 206)",
+          "oklch(38% 0.121 206)",
+          "oklch(49% 0.127 206)",
+          "oklch(61% 0.127 206)",
+          "oklch(72% 0.114 206)",
+          "oklch(84% 0.076 206)",
+          "oklch(95% 0.032 206)"
+        ]
+      },
+      "support": {
+        "role": "secondary",
+        "displayName": "Support Apricot",
+        "canonical": "#ffb98a",
+        "tonalRamp": [
+          "oklch(15% 0.051 55)",
+          "oklch(26% 0.077 55)",
+          "oklch(38% 0.097 55)",
+          "oklch(49% 0.102 55)",
+          "oklch(61% 0.102 55)",
+          "oklch(72% 0.092 55)",
+          "oklch(84% 0.061 55)",
+          "oklch(95% 0.026 55)"
+        ]
+      },
+      "support-hover": {
+        "role": "secondary",
+        "displayName": "Pale Apricot",
+        "canonical": "#ffcdab",
+        "tonalRamp": [
+          "oklch(15% 0.036 56)",
+          "oklch(26% 0.054 56)",
+          "oklch(38% 0.069 56)",
+          "oklch(49% 0.073 56)",
+          "oklch(61% 0.073 56)",
+          "oklch(72% 0.065 56)",
+          "oklch(84% 0.044 56)",
+          "oklch(95% 0.018 56)"
+        ]
+      },
+      "support-ink": {
+        "role": "secondary",
+        "displayName": "Burnt Ink",
+        "canonical": "#24120a",
+        "tonalRamp": [
+          "oklch(15% 0.017 44)",
+          "oklch(26% 0.025 44)",
+          "oklch(38% 0.032 44)",
+          "oklch(49% 0.034 44)",
+          "oklch(61% 0.034 44)",
+          "oklch(72% 0.030 44)",
+          "oklch(84% 0.020 44)",
+          "oklch(95% 0.008 44)"
+        ]
+      },
+      "key-ink": {
+        "role": "neutral",
+        "displayName": "Key Ink",
+        "canonical": "#0b0305",
+        "tonalRamp": [
+          "oklch(15% 0.011 360)",
+          "oklch(26% 0.016 360)",
+          "oklch(38% 0.020 360)",
+          "oklch(49% 0.021 360)",
+          "oklch(61% 0.021 360)",
+          "oklch(72% 0.019 360)",
+          "oklch(84% 0.013 360)",
+          "oklch(95% 0.005 360)"
+        ]
+      },
+      "display-black": {
+        "role": "neutral",
+        "displayName": "Display Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "the page headline. On phones it is `clamp(1.75rem, 8.7vw, 3rem)`. The drop overlay uses the same tracking."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "the clip collection heading."
+      },
+      "topic": {
+        "displayName": "Topic",
+        "purpose": "About questions. The dialog title is a smaller step at 1.75rem and -0.02em."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "the lowercase wordmark; 1.25rem below 380px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "the current clip name. Categories and the drop prompt use this size at weight 400."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "About text; 1.0625rem on phones."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "introduction, controls and links. The Support button alone uses 650."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "file details, tile names, privacy and legal text. File details are 0.8125rem on phones."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "the Beta badge and the word \"Advertisement\". Set in sentence case with normal tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "key-rest",
+        "value": "0 10px 18px #0009",
+        "purpose": "a metal key standing off the deck."
+      },
+      {
+        "name": "key-pressed",
+        "value": "0 3px 6px #000b",
+        "purpose": "the same key pushed in."
+      },
+      {
+        "name": "popover",
+        "value": "0 24px 48px #000a",
+        "purpose": "settings and export panels. The phone menu uses the same shape at `#0009`."
+      },
+      {
+        "name": "toast",
+        "value": "0 16px 40px #000a",
+        "purpose": "status messages."
+      },
+      {
+        "name": "dialog",
+        "value": "0 40px 80px #000c",
+        "purpose": "the changelog."
+      },
+      {
+        "name": "display-recess",
+        "value": "inset 0 0 14px #000b",
+        "purpose": "the inner edge of the OEL display when retro glow is on."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All interface transitions."
+      },
+      {
+        "name": "key",
+        "value": "0.25s",
+        "purpose": "Metal key hover and press."
+      },
+      {
+        "name": "tile",
+        "value": "0.3s",
+        "purpose": "Clip tile brightness."
+      },
+      {
+        "name": "strip-sweep",
+        "value": "1.1s",
+        "purpose": "One pass of the strip light when the clip changes. Skipped with reduced motion."
+      },
+      {
+        "name": "pose-follow",
+        "value": "1 - exp(-7 * dt)",
+        "purpose": "Stereo tilt easing toward its target."
+      },
+      {
+        "name": "light-follow",
+        "value": "1 - exp(-6 * dt)",
+        "purpose": "Strip light following the mouse."
+      },
+      {
+        "name": "knob-follow",
+        "value": "1 - exp(-18 * dt)",
+        "purpose": "Left knob rotation."
+      },
+      {
+        "name": "press-follow",
+        "value": "1 - exp(-26 * dt)",
+        "purpose": "Stereo button press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "support-short",
+        "value": "max-width: 1180px",
+        "purpose": "Short Support label; the deck wraps."
+      },
+      {
+        "name": "tablet",
+        "value": "max-width: 1000px",
+        "purpose": "Centered stereo, three tile columns, one-column About."
+      },
+      {
+        "name": "ad-banner",
+        "value": "min-width: 808px",
+        "purpose": "728 x 90 banner; 320 x 50 below this."
+      },
+      {
+        "name": "menu",
+        "value": "max-width: 759px",
+        "purpose": "Header links move into the menu."
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 639px",
+        "purpose": "Stereo first, large keys, full-stereo switch, two tile columns."
+      },
+      {
+        "name": "phone-sideways",
+        "value": "(max-height: 480px) and (min-width: 640px)",
+        "purpose": "Stereo and deck fit one screen."
+      },
+      {
+        "name": "narrow",
+        "value": "max-width: 379px",
+        "purpose": "Smaller brand; no heart icon."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Support Button",
+      "kind": "button",
+      "refersTo": "button-support",
+      "description": "The one apricot control, always in the header.",
+      "html": "<a class=\"ds-support\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z\"/></svg>Support on Patreon</a>",
+      "css": ".ds-support{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:3px;background:var(--support, #ffb98a);color:var(--support-ink, #24120a);font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;font-size:16px;font-weight:650;text-decoration:none;white-space:nowrap} .ds-support:hover,.ds-support:active{background:var(--support-hover, #ffcdab)} .ds-support:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:3px}"
+    },
+    {
+      "name": "Play Key",
+      "kind": "button",
+      "refersTo": "key-main",
+      "description": "Main transport key. The site uses the photographic cap web/key.webp; the gradient here is a stand-in for the panel.",
+      "html": "<button class=\"ds-key-main\" aria-label=\"Pause\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\"><path d=\"M8 5v14m8-14v14\"/></svg></button>",
+      "css": ".ds-key-main{display:grid;place-items:center;width:84px;height:84px;padding:0;border:0;border-radius:50%;background:conic-gradient(from 40deg,#c9b59c,#4b4742,#8f8a80,#35322f,#7f8f8f,#3d3a36,#c9b59c);color:#0b0305;box-shadow:0 10px 18px #0009;cursor:pointer;transition:transform .25s var(--ease, cubic-bezier(.16,1,.3,1)),filter .25s var(--ease, cubic-bezier(.16,1,.3,1)),box-shadow .25s var(--ease, cubic-bezier(.16,1,.3,1))} .ds-key-main svg{width:44%;height:44%} .ds-key-main:hover{filter:brightness(1.25)} .ds-key-main:active{transform:scale(.95);filter:brightness(.85);box-shadow:0 3px 6px #000b} .ds-key-main:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:50%} @media (prefers-reduced-motion:reduce){.ds-key-main{transition:none}}"
+    },
+    {
+      "name": "Next Key",
+      "kind": "button",
+      "refersTo": "key",
+      "description": "Previous and next transport keys. The site uses the photographic cap web/key.webp; the gradient here is a stand-in for the panel.",
+      "html": "<button class=\"ds-key\" aria-label=\"Next animation\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16 5h2v14h-2zM6 5l9 7-9 7z\"/></svg></button>",
+      "css": ".ds-key{display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:conic-gradient(from 40deg,#c9b59c,#4b4742,#8f8a80,#35322f,#7f8f8f,#3d3a36,#c9b59c);color:#0b0305;box-shadow:0 10px 18px #0009;cursor:pointer;transition:transform .25s var(--ease, cubic-bezier(.16,1,.3,1)),filter .25s var(--ease, cubic-bezier(.16,1,.3,1)),box-shadow .25s var(--ease, cubic-bezier(.16,1,.3,1))} .ds-key svg{width:44%;height:44%} .ds-key:hover{filter:brightness(1.25)} .ds-key:active{transform:scale(.95);filter:brightness(.85);box-shadow:0 3px 6px #000b} .ds-key:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:50%} @media (prefers-reduced-motion:reduce){.ds-key{transition:none}}"
+    },
+    {
+      "name": "Text Control",
+      "kind": "button",
+      "refersTo": "text-control",
+      "description": "Settings, export, open file and view switch. Cyan only while open.",
+      "html": "<details class=\"ds-text-control\"><summary><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h5m4 0h7M4 17h9m4 0h3M9 4v6m4 4v6\"/></svg>Playback settings</summary></details>",
+      "css": ".ds-text-control summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--text, #f7e6da);font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;font-size:16px;cursor:pointer;list-style:none} .ds-text-control summary::-webkit-details-marker{display:none} .ds-text-control summary:is(:hover,:active){text-decoration:underline;text-underline-offset:.3em} .ds-text-control[open] summary{color:var(--display, #35d5e6)} .ds-text-control summary:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:3px}"
+    },
+    {
+      "name": "Header Links",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Muted header navigation.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example\"><a href=\"#\">About</a><a href=\"#\">GitHub</a><a href=\"#\">Android app <span class=\"ds-badge\">Beta</span></a></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;font-size:16px} .ds-nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted, #d3b3a5);text-decoration:none} .ds-nav a:is(:hover,:active){color:var(--text, #f7e6da);text-decoration:underline;text-underline-offset:.3em} .ds-badge{padding:1px 6px;border:1px solid currentColor;border-radius:3px;font-size:12px;line-height:1.4} .ds-nav a:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:3px}"
+    },
+    {
+      "name": "Category List",
+      "kind": "nav",
+      "refersTo": "category",
+      "description": "Plain-text category filter; the selected one is cyan and underlined.",
+      "html": "<nav class=\"ds-categories\" aria-label=\"Example categories\"><button aria-pressed=\"true\">Movies</button><button aria-pressed=\"false\">Backgrounds</button><button aria-pressed=\"false\">Stills</button></nav>",
+      "css": ".ds-categories{display:flex;flex-wrap:wrap;gap:4px 32px} .ds-categories button{min-height:48px;padding:0;border:0;background:none;color:var(--muted, #d3b3a5);font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;font-size:22px;cursor:pointer} .ds-categories button:is(:hover,:active){color:var(--text, #f7e6da)} .ds-categories button[aria-pressed=\"true\"]{color:var(--display, #35d5e6);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em} .ds-categories button:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:3px}"
+    },
+    {
+      "name": "Clip Tile, Playing",
+      "kind": "custom",
+      "refersTo": "clip-tile-active",
+      "description": "The tile now playing. The site shows a real frame; the bars here are a stand-in.",
+      "html": "<button class=\"ds-clip\" aria-pressed=\"true\"><span class=\"ds-clip-thumb\"></span><span class=\"ds-clip-cap\"><span>Movie 1</span><span>Playing</span></span></button>",
+      "css": ".ds-clip{display:block;width:260px;padding:0;border:0;background:none;color:var(--muted, #d3b3a5);font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;font-size:14px;text-align:left;cursor:pointer} .ds-clip-thumb{display:block;aspect-ratio:4;background:repeating-linear-gradient(90deg,var(--display, #35d5e6) 0 6px,#000 6px 10px);filter:brightness(.72);transition:filter .3s var(--ease, cubic-bezier(.16,1,.3,1))} .ds-clip-cap{display:flex;justify-content:space-between;gap:8px;padding:7px 2px 9px} .ds-clip:is(:hover,:active,:focus-visible,[aria-pressed=\"true\"]) .ds-clip-thumb{filter:none} .ds-clip:hover .ds-clip-cap{color:var(--text, #f7e6da)} .ds-clip[aria-pressed=\"true\"] .ds-clip-thumb{outline:2px solid var(--display, #35d5e6);outline-offset:-2px} .ds-clip[aria-pressed=\"true\"] .ds-clip-cap{color:var(--display, #35d5e6)} .ds-clip:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:3px} @media (prefers-reduced-motion:reduce){.ds-clip-thumb{transition:none}}"
+    },
+    {
+      "name": "Settings Popover",
+      "kind": "input",
+      "refersTo": "popover",
+      "description": "Playback settings with native range and checkbox controls.",
+      "html": "<div class=\"ds-popover\"><label>Speed <output>16 fps</output></label><input type=\"range\" min=\"4\" max=\"30\" value=\"16\" aria-label=\"Speed\"><label>Retro glow <input type=\"checkbox\" checked></label></div>",
+      "css": ".ds-popover{box-sizing:border-box;width:320px;padding:20px 24px;border-radius:6px;background:var(--panel, #2b1015);color:var(--text, #f7e6da);box-shadow:0 24px 48px #000a;accent-color:var(--display, #35d5e6);font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;font-size:16px;line-height:1.5} .ds-popover label{display:flex;justify-content:space-between;align-items:center;gap:12px} .ds-popover label:last-child{min-height:44px} .ds-popover output{color:var(--muted, #d3b3a5);font-variant-numeric:tabular-nums} .ds-popover input[type=\"range\"]{width:100%;min-height:44px;margin:0 0 8px} .ds-popover input[type=\"checkbox\"]{width:22px;height:22px} .ds-popover input:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:3px}"
+    },
+    {
+      "name": "Export Panel",
+      "kind": "card",
+      "refersTo": "export-row",
+      "description": "Export choices with filled hover rows.",
+      "html": "<div class=\"ds-export\"><button>Save as GIF</button><button>Save as WebM</button><p>Includes your speed and glow settings.</p></div>",
+      "css": ".ds-export{box-sizing:border-box;width:290px;padding:8px;border-radius:6px;background:var(--panel, #2b1015);color:var(--text, #f7e6da);box-shadow:0 24px 48px #000a;font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;} .ds-export button{display:block;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:3px;background:none;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer} .ds-export button:is(:hover,:active){background:var(--panel-hover, #3d181e)} .ds-export button:disabled{opacity:.5;cursor:wait} .ds-export p{margin:0;padding:4px 12px 8px;color:var(--muted, #d3b3a5);font-size:14px;line-height:1.5} .ds-export button:focus-visible{outline:2px solid var(--display, #35d5e6);outline-offset:4px;border-radius:3px}"
+    },
+    {
+      "name": "Status Toast",
+      "kind": "custom",
+      "refersTo": "status-toast",
+      "description": "Inverted status message near the bottom center.",
+      "html": "<p class=\"ds-toast\" role=\"status\">Loading animation…</p>",
+      "css": ".ds-toast{display:inline-block;margin:0;padding:14px 20px;border-radius:6px;background:var(--text, #f7e6da);color:var(--studio, #17070b);box-shadow:0 16px 40px #000a;font-family:\"Mona Sans\",\"Segoe UI\",Arial,sans-serif;font-size:16px;line-height:1.5}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Studio",
+    "overview": "A premium, almost black photo studio at night. One Pioneer DEH-P7600MP floats in it, tilted toward the visitor, with a deep red backdrop light behind it. The animation on its display is a working lamp: its colors fall on the metal and pool on the floor below. When the clip changes, the room's light changes with it.\n\nEverything else stays quiet so that light can be seen. Type is large, warm and regular in weight. Controls are plain text with line icons, except the machined metal transport keys and the one apricot Support button. The clips keep their hard square pixels; the light around them is soft.\n\nThe system rejects the centered product shot with a painted neon halo. Light must come from the clip, the backdrop or the studio strip light. The scene can take more layered depth in future work, provided each new layer belongs to the studio and stays smooth on phones.",
+    "keyCharacteristics": [
+      "Oxblood-black ground with one deep red backdrop light.",
+      "The Pioneer photo, with the clip on its display, is the center of the page.",
+      "Light on the metal is sampled from the frame now playing.",
+      "Large regular-weight Mona Sans in warm off-white.",
+      "Cyan for what is live, apricot for Support.",
+      "Hard pixels, soft light."
+    ],
+    "rules": [
+      {
+        "name": "The Clip Is the Lamp Rule",
+        "body": "Colored light on the stereo and floor is sampled from the playing frame. Never paint a fixed glow in its place.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Cyan Rule",
+        "body": "Cyan means active, focused or in progress. A control never turns cyan just because the pointer is over it.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Apricot Rule",
+        "body": "Apricot belongs to the Support button and text selection. No other control may match that button's strength in the header.",
+        "section": "colors"
+      },
+      {
+        "name": "The Size Before Weight Rule",
+        "body": "Make a heading more important by making it larger. Keep it at 400.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Stereo Rule",
+        "body": "The photo keeps all of its controls. Never crop a control out of it or reuse its buttons as page controls. A tilted close-up may run past a phone screen only while a full-stereo view is one tap away.",
+        "section": "layout"
+      },
+      {
+        "name": "The Two Ads Rule",
+        "body": "One banner directly below the player and one native ad below About. Both are labelled, reserve their space, and never come between the visitor and the player.",
+        "section": "layout"
+      },
+      {
+        "name": "The Soft Light, Hard Pixels Rule",
+        "body": "Light and shadow are always soft. Clip pixels are always square and unsmoothed.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Pose Rule",
+        "body": "With reduced motion, the stereo holds one pose, playback starts paused, and there is no light sweep, pointer tracking or tile preview. A view the visitor asks for appears at once, without animation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the Pioneer photo, with the clip on its display, at the center of the first screen.",
+      "Do take colored light on the metal and floor from the playing frame.",
+      "Do keep the mood dark and premium: #17070b ground, soft #7a2a22 backdrop light.",
+      "Do make Support the strongest control in the header.",
+      "Do use an underline to show hover on text controls.",
+      "Do give every action on the stereo a labelled control on the page.",
+      "Do check each visual layer on a phone, for looks and for smooth running.",
+      "Do add depth as layers of the studio scene, behind or around the stereo.",
+      "Do hold one pose and start paused when reduced motion is requested."
+    ],
+    "donts": [
+      "Don't use apricot anywhere except the Support button and text selection.",
+      "Don't turn a control cyan on plain hover.",
+      "Don't crop controls out of the stereo photo or reuse pieces of it as buttons.",
+      "Don't paint a fixed neon halo around the stereo.",
+      "Don't add ads beyond the banner below the player and the native ad below About.",
+      "Don't smooth or round the clip pixels.",
+      "Don't put clip tiles or page sections in cards.",
+      "Don't set large headings heavier than 400."
+    ]
+  }
+}

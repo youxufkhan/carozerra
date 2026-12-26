@@ -1,0 +1,4 @@
+{
+  "prompt": "Use your built-in image generation tool to make ONE image and save it in the current directory as cap.png (square, at least 1024px). Subject: a single blank round push-button cap from a luxury car stereo, photographed perfectly straight on, orthographic, centred, filling about 88 percent of the frame. Machined silver aluminium with fine concentric brushed rings on a very slightly dished face, a crisp polished chamfer around the rim, and a thin dark gap ring outside it. Dark studio lighting matching the reference: soft warm strip light from the upper right, faint cyan spill from the lower left, the rest falling into shadow. The face must be blank: no icon, no text, no logo, no arrows, no pointer mark. Background: flat pure black #000000, no floor, no cast shadow. Photorealistic. Do not write code to draw it and do not generate variants. After saving, print the file path only.\n",
+  "createdAt": "2026-12-26T11:16:49.749Z"
+}
