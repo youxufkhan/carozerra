@@ -210,12 +210,13 @@ class WebPlayer(unittest.TestCase):
         self.page.evaluate("""() => {
           const original=File.prototype.arrayBuffer;
           File.prototype.arrayBuffer=function(){
-            return new Promise(resolve=>setTimeout(()=>resolve(original.call(this)), 700));
+            return new Promise(resolve=>{window.finishUpload=()=>resolve(original.call(this))});
           };
         }""")
         self.page.locator('#file').set_input_files({'name': 'slow.lkd', 'mimeType': 'application/octet-stream', 'buffer': (ROOT/'assets/clips/movie1.lkd').read_bytes()})
         self.page.get_by_role('button', name='Next animation').click()
         expect(self.page.locator('#meta')).to_contain_text('movie2.lkd')
+        self.page.evaluate('finishUpload()')
         self.page.wait_for_timeout(900)
         expect(self.page.locator('#meta')).to_contain_text('movie2.lkd')
 
