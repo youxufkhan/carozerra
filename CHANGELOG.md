@@ -14,7 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Web player: a footer note that Carozerra is free, open source (MIT), and an unofficial fan project not affiliated with Pioneer.
 - Web player: Adsterra advertisements — one banner below the player and a native unit below About, each loaded only as it nears the viewport. The privacy note now says so, and the player keeps working if ads are blocked.
 
+- Web player: controls on the stereo photo work: presets 1–6, AUDIO, FUNC, OPEN, SRC, ENT, the navigation ring, and the left knob, which steps through frames.
+- Web player: `.lkd` files can be dropped anywhere on the page, and exports show a progress bar.
+
 ### Changed
+- Web player: new night-studio design. The playing clip lights the stereo in WebGL, the photo tilts in 3D, and the type is now Mona Sans. With reduced motion turned on, clips start paused.
 - Web player: moved to [carozerra.yousufkhan.uk](https://carozerra.yousufkhan.uk/), hosted on Cloudflare Pages. The old GitHub Pages address redirects there.
 - Web player: the About text is now a visible section below the collection ("What is an .lkd file?", how to play or convert one, desktop and Android apps) instead of a pop-up; the About links jump to it. The title, description, H1 and intro now say what the page does: an unofficial, free player for Pioneer OEL `.lkd` animations.
 - Web player: the faceplate is served as `pioneer.webp` (127 KB) instead of `pioneer.png` (992 KB), cutting page weight by about two thirds.

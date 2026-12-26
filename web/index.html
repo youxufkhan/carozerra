@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#15191c" />
+    <meta name="theme-color" content="#17070b" />
     <meta
       name="description"
       content="Free, unofficial player for Pioneer OEL car stereo animations. Play 83 classic clips or your own .lkd files in your browser and save them as GIF or WebM."
@@ -86,7 +86,7 @@
     </script>
     <link
       rel="preload"
-      href="fonts/ibm-plex-sans-regular.woff2"
+      href="fonts/mona-sans.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -143,6 +143,9 @@
       </symbol>
       <symbol id="icon-folder" viewBox="0 0 24 24">
         <path d="M3 19V6h7l2 3h9v10zM12 12v5m-2-2h4" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
       </symbol>
       <symbol id="icon-menu" viewBox="0 0 24 24">
         <path d="M4 6h16M4 12h16M4 18h16" />
@@ -361,208 +364,91 @@
         </details>
       </div>
     </header>
-    <main class="shell" id="main" tabindex="-1">
-      <section class="intro" aria-labelledby="pageTitle">
-        <h1 id="pageTitle">Your old Pioneer OEL display, playing again.</h1>
-        <p>
-          Carozerra is a free, open-source, unofficial player for the .lkd
-          animations from Pioneer’s OEL car stereos. Pick one of 83 clips or
-          open your own files, then save any animation as a GIF or WebM.
-        </p>
-      </section>
-      <section class="player" aria-label="Animation player">
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-label="Animation player">
+        <div class="intro shell">
+          <h1 id="pageTitle">Your old Pioneer OEL display, playing again.</h1>
+          <p>
+            Carozerra is a free, open-source, unofficial player for the .lkd
+            animations from Pioneer’s OEL car stereos. Pick one of 83 clips or
+            open your own files, then save any animation as a GIF or WebM.
+          </p>
+        </div>
         <div class="stage" id="stage">
-          <img
-            class="face"
-            alt="Pioneer DEH-P7600MP car stereo"
-            src="pioneer.webp"
-            fetchpriority="high"
-          />
-          <div
-            class="oel fx"
-            id="oel"
-            role="img"
-            aria-label="Pioneer OEL animation"
-          >
-            <canvas
-              id="glow"
-              width="256"
-              height="64"
-              aria-hidden="true"
-            ></canvas
-            ><canvas
-              id="screen"
-              width="256"
-              height="64"
-              aria-hidden="true"
-            ></canvas>
-            <div class="scan"></div>
-            <div class="inner"></div>
+          <div class="pool" id="pool"></div>
+          <div class="rig" id="rig">
+            <img
+              class="face"
+              id="face"
+              alt="Pioneer DEH-P7600MP car stereo"
+              src="pioneer.webp"
+              width="1600"
+              height="893"
+              fetchpriority="high"
+            />
+            <canvas class="lit" id="lit" aria-hidden="true"></canvas>
+            <div class="oel fx" id="oel" role="img" aria-label="Pioneer OEL animation">
+              <canvas id="glow" width="256" height="64" aria-hidden="true"></canvas>
+              <canvas id="screen" width="256" height="64" aria-hidden="true"></canvas>
+              <div class="scan"></div>
+              <div class="inner"></div>
+            </div>
+            <!-- Mouse and touch only: every action here also has a labelled control below. -->
+            <div class="hotspots" id="hotspots" aria-hidden="true"></div>
           </div>
         </div>
-        <div class="player-caption">
-          <div class="current-track">
-            <span class="indicator" aria-hidden="true"></span
-            ><strong id="currentTitle" aria-live="polite" aria-atomic="true"
-              >Loading animation…</strong
-            >
-          </div>
-          <span class="model">Pioneer DEH-P7600MP</span
-          ><button
-            class="view-toggle"
-            id="viewToggle"
-            type="button"
-            aria-pressed="false"
-          >
-            <svg
-              class="ui-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <use href="#icon-display" /></svg
-            ><span>View full stereo</span>
-          </button>
-        </div>
-        <div class="control-bar">
+        <div class="deck shell">
           <div class="transport">
-            <button
-              class="icon-button"
-              id="previous"
-              type="button"
-              aria-label="Previous animation"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M6 5h2v14H6zm12 0v14L9 12z" />
-              </svg>
+            <button class="key" id="previous" type="button" aria-label="Previous animation">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm12 0v14L9 12z" /></svg>
             </button>
-            <button class="play" id="play" type="button">
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <use href="#icon-pause" /></svg
-              ><span id="playLabel">Pause</span>
+            <button class="key key-main" id="play" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><use href="#icon-pause" /></svg
+              ><span class="sr-only" id="playLabel">Pause</span>
             </button>
-            <button
-              class="icon-button"
-              id="next"
-              type="button"
-              aria-label="Next animation"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M16 5h2v14h-2zM6 5l9 7-9 7z" />
-              </svg>
+            <button class="key" id="next" type="button" aria-label="Next animation">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z" /></svg>
             </button>
           </div>
+          <div class="now">
+            <strong id="currentTitle" aria-live="polite" aria-atomic="true">Loading animation…</strong>
+            <span class="meta" id="meta">Loading movie1.lkd…</span>
+          </div>
+          <p class="hint" id="hint" aria-hidden="true"><span>Try the knobs and buttons 1 to 6 on the stereo.</span><span class="shortcut"><kbd>←</kbd> <kbd>→</kbd> browse</span></p>
+          <button class="view-toggle" id="viewToggle" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-display" /></svg><span>View full stereo</span>
+          </button>
           <div class="utilities">
             <details class="utility" id="settings">
-              <summary>
-                <svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <use href="#icon-settings" /></svg
-                >Playback settings
-              </summary>
+              <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-settings" /></svg>Playback settings</summary>
               <div class="popover">
                 <div class="range-row">
-                  <label for="fps"
-                    >Speed <output id="fpsv" for="fps">16 fps</output></label
-                  ><input
-                    type="range"
-                    id="fps"
-                    min="4"
-                    max="30"
-                    value="16"
-                    step="1"
-                    aria-describedby="fpsv"
-                  />
+                  <label for="fps">Speed <output id="fpsv" for="fps">16 fps</output></label
+                  ><input type="range" id="fps" min="4" max="30" value="16" step="1" aria-describedby="fpsv" />
                 </div>
                 <div class="range-row">
-                  <label for="scrub"
-                    >Frame
-                    <output id="scrubv" for="scrub">0 / 59</output></label
-                  ><input
-                    type="range"
-                    id="scrub"
-                    min="0"
-                    max="59"
-                    value="0"
-                    step="1"
-                    aria-describedby="scrubv"
-                  />
+                  <label for="scrub">Frame <output id="scrubv" for="scrub">0 / 59</output></label
+                  ><input type="range" id="scrub" min="0" max="59" value="0" step="1" aria-describedby="scrubv" />
                 </div>
-                <label for="fx"
-                  >Retro glow <input type="checkbox" id="fx" checked
-                /></label>
+                <label for="fx">Retro glow <input type="checkbox" id="fx" checked /></label>
               </div>
             </details>
             <details class="utility" id="export">
-              <summary>
-                <svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <use href="#icon-download" /></svg
-                >Export
-              </summary>
+              <summary><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-download" /></svg>Export</summary>
               <div class="popover export-panel">
                 <button id="expGif" type="button">Save as GIF</button
-                ><button id="expWebm" type="button">
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <use href="#icon-download" /></svg
-                  ><span>Save as WebM</span>
-                </button>
+                ><button id="expWebm" type="button">Save as WebM</button>
                 <p id="webmSupport">Includes your speed and glow settings.</p>
+                <progress id="expBar" max="60" value="0" aria-label="Export progress" hidden></progress>
+                <p id="expStatus" role="status" aria-live="polite" aria-atomic="true"></p>
               </div>
             </details>
           </div>
         </div>
-        <div class="meta-row">
-          <span class="meta" id="meta">Loading movie1.lkd…</span
-          ><span class="shortcut"><kbd>←</kbd> <kbd>→</kbd> browse</span>
-        </div>
-        <p id="status" role="status" aria-live="polite"></p>
-        <p
-          id="expStatus"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        ></p>
       </section>
-      <aside class="advertisement" id="bannerAd" aria-label="Advertisement">
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="shell">
+      <aside class="advertisement" id="bannerAd" aria-label="Advertisement below the player">
         <p class="ad-label">Advertisement</p>
         <div class="ad-banner-slot">
           <iframe id="adBanner" title="Advertisement banner" width="320" height="50" scrolling="no"></iframe>
@@ -588,7 +474,7 @@
           id="categories"
           aria-label="Animation categories"
         ></nav>
-        <div class="files" id="files" aria-label="Movies animations"></div>
+        <div class="files" id="files" role="group" aria-label="Movies animations"></div>
         <div class="drop" id="drop">
           <p>
             Have a collection of your own?<br />Drop .lkd files here to play
@@ -617,7 +503,7 @@
         </p>
       </section>
       <section class="about" id="about" aria-labelledby="aboutTitle">
-        <h2 id="aboutTitle">What is an .lkd file?</h2>
+        <div class="topic"><h2 id="aboutTitle">What is an .lkd file?</h2><div class="topic-text">
         <p>
           Some older Pioneer car stereos, such as the DEH-P7600MP, had tiny
           animated worlds in their blue OEL displays: dolphins, mountains,
@@ -632,13 +518,15 @@
           Carozerra unpacks it in your browser and plays it on a DEH-P7600MP
           faceplate, so your files never leave your device.
         </p>
-        <h2>How to play or convert an .lkd file</h2>
+        </div></div><div class="topic">
+        <h2>How to play or convert an .lkd file</h2><div class="topic-text">
         <p>
           Choose one of the 83 built-in clips, or open .lkd files from your own
           discs. You can change the speed, step through all 60 frames, and save
           any animation as a GIF or WebM.
         </p>
-        <h2>Desktop and Android apps</h2>
+        </div></div><div class="topic">
+        <h2>Desktop and Android apps</h2><div class="topic-text">
         <p>
           The same player runs as a desktop app for Linux and Windows, with the
           stereo’s own controls wired to real actions, and as an Android app
@@ -658,11 +546,13 @@
             >Source code and format notes</a
           >
         </p>
+        </div></div>
       </section>
-      <aside class="advertisement ad-native" id="nativeAd" aria-label="Advertisement">
+      <aside class="advertisement ad-native" id="nativeAd" aria-label="Advertisement below About">
         <p class="ad-label">Advertisement</p>
         <div id="container-ea3a9dd4947ab23327f651a2e40a6278"></div>
       </aside>
+      </div>
     </main>
     <footer class="footer shell">
       <div class="footer-links">
@@ -774,7 +664,7 @@
           id="clogClose"
           aria-label="Close changelog"
         >
-          ×
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><use href="#icon-close" /></svg>
         </button>
       </header>
       <div class="body" id="clogBody"></div>

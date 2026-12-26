@@ -8,7 +8,7 @@ DEST = ROOT / "dist" / "web"
 
 if DEST.exists():
     shutil.rmtree(DEST)
-shutil.copytree(ROOT / "web", DEST, ignore=shutil.ignore_patterns("clips", "pioneer.png", "CHANGELOG.md"))
+shutil.copytree(ROOT / "web", DEST, ignore=shutil.ignore_patterns("clips", "pioneer.png", "CHANGELOG.md", "*.webp.json"))
 shutil.copy2(ROOT / "CHANGELOG.md", DEST / "CHANGELOG.md")
 (DEST / "clips").mkdir()
 for clip in (ROOT / "assets" / "clips").glob("*.lkd"):
