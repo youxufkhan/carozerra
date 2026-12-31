@@ -86,10 +86,10 @@ There are no testimonials, press mentions, user counts or benchmarks on hand. Do
 
 ## Product Principles
 
-1. **Playback comes first.** Visitors can watch immediately; project information, downloads, support never compete with the player.
+1. **Playback comes first.** Visitors can watch immediately; project information, downloads and support never compete with the player.
 2. **Make clips easy to take away.** Sharing is the top measure of success, so export is a core feature.
 3. **Stay faithful to the source.** Show the real files on the real hardware, and label cosmetic effects such as glow as effects.
-4. **State limits plainly.** Betas, untested hardware, tracking are disclosed.
+4. **State limits plainly.** Betas, untested hardware and tracking are disclosed.
 5. **Free stays free.** Income comes from optional support, never from locking features.
 
 ## Accessibility & Inclusion
