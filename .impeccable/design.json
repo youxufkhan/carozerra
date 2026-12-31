@@ -235,7 +235,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "the Beta badge and the word \"Advertisement\". Set in sentence case with normal tracking."
+        "purpose": "the Beta badge. Set in sentence case with normal tracking."
       }
     },
     "shadows": [
@@ -322,11 +322,6 @@
         "name": "tablet",
         "value": "max-width: 1000px",
         "purpose": "Centered stereo, three tile columns, one-column About."
-      },
-      {
-        "name": "ad-banner",
-        "value": "min-width: 808px",
-        "purpose": "728 x 90 banner; 320 x 50 below this."
       },
       {
         "name": "menu",
@@ -470,11 +465,6 @@
         "section": "layout"
       },
       {
-        "name": "The Two Ads Rule",
-        "body": "One banner directly below the player and one native ad below About. Both are labelled, reserve their space, and never come between the visitor and the player.",
-        "section": "layout"
-      },
-      {
         "name": "The Soft Light, Hard Pixels Rule",
         "body": "Light and shadow are always soft. Clip pixels are always square and unsmoothed.",
         "section": "elevation"
@@ -501,7 +491,6 @@
       "Don't turn a control cyan on plain hover.",
       "Don't crop controls out of the stereo photo or reuse pieces of it as buttons.",
       "Don't paint a fixed neon halo around the stereo.",
-      "Don't add ads beyond the banner below the player and the native ad below About.",
       "Don't smooth or round the clip pixels.",
       "Don't put clip tiles or page sections in cards.",
       "Don't set large headings heavier than 400."

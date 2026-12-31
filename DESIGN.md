@@ -212,7 +212,7 @@ One self-hosted variable-weight family does all the work. Hierarchy comes from s
 - **Body Large** (400, 1.125rem, line-height 1.5, 68ch maximum): About text; 1.0625rem on phones.
 - **Body** (400, 1rem, line-height 1.5): introduction, controls and links. The Support button alone uses 650.
 - **Caption** (400, 0.875rem): file details, tile names, privacy and legal text. File details are 0.8125rem on phones.
-- **Label** (400, 0.75rem): the Beta badge and the word "Advertisement". Set in sentence case with normal tracking.
+- **Label** (400, 0.75rem): the Beta badge. Set in sentence case with normal tracking.
 
 ### Named Rules
 
@@ -224,7 +224,7 @@ Content sits in a centered shell, `min(1360px, 100% - 7rem)`, with 28px side mar
 
 The first screen reads in order: header, two-line headline with the introduction at its right, stereo, then the control deck. It fills `min(100svh, 1000px)`. The stereo is `min(1180px, 84vw, 131svh)` wide and centered at 55% across. At 1000px and below it is 96vw wide and centered.
 
-Below it: the banner ad, the clip collection, About, the native ad, and the footer. About pairs a heading with its text in a 5:7 grid that becomes one column at 1000px. Clip tiles sit close together (10px by 6px gaps) in five columns, then three at 1000px, then two on phones.
+Below it: the clip collection, About, and the footer. About pairs a heading with its text in a 5:7 grid that becomes one column at 1000px. Clip tiles sit close together (10px by 6px gaps) in five columns, then three at 1000px, then two on phones.
 
 On phones (639px and below) the stereo comes first, at a fixed 700px width that is larger than the screen, with the headline below it. The metal keys are centered in thumb reach. "View full stereo" turns the stereo flat and fits all of it to the screen. On a phone held sideways (480px tall or less) the stereo and its deck fit one screen together.
 
@@ -233,8 +233,6 @@ Spacing steps are 8, 12, 16, 20, 24, 28 and 40px. Larger gaps mark new sections:
 ### Named Rules
 
 **The Whole Stereo Rule.** The photo keeps all of its controls. Never crop a control out of it or reuse its buttons as page controls. A tilted close-up may run past a phone screen only while a full-stereo view is one tap away.
-
-**The Two Ads Rule.** One banner directly below the player and one native ad below About. Both are labelled, reserve their space, and never come between the visitor and the player.
 
 ## Elevation & Depth
 
@@ -318,7 +316,6 @@ The clip is drawn on the display at its native pixels. Retro glow adds a blurred
 - **Don't** turn a control cyan on plain hover.
 - **Don't** crop controls out of the stereo photo or reuse pieces of it as buttons.
 - **Don't** paint a fixed neon halo around the stereo.
-- **Don't** add ads beyond the banner below the player and the native ad below About.
 - **Don't** smooth or round the clip pixels.
 - **Don't** put clip tiles or page sections in cards.
 - **Don't** set large headings heavier than 400.

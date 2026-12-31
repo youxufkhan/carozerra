@@ -100,15 +100,6 @@ The existing Google Analytics measurement ID is unchanged. After migrating,
 update the Analytics web stream URL and add/verify the new URL in Search
 Console, then submit `https://carozerra.yousufkhan.uk/sitemap.xml`.
 
-Adsterra placements are configured in `web/ads.js`: one banner below the player
-(728×90 on viewports at least 808px wide, otherwise 320×50) and a native unit
-below About. Each placement loads when it approaches the viewport. The banner
-runs in its own iframe so the provider's `atOptions` global stays separate from
-the player; crossing the desktop breakpoint replaces it with the other size.
-The 300×250 unit is unused. Browser checks mock ad scripts, so they do not
-generate live ad impressions. Verify actual delivery and impression reporting
-on the production domain after deployment.
-
 The page is a dark studio lit by the clip: `web/scene.js` relights the stereo
 photo in WebGL from the frame on its display, and falls back to a plain photo
 without WebGL. These controls on the stereo work: presets 1–6 play the first

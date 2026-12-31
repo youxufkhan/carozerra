@@ -618,35 +618,6 @@ progress::-moz-progress-bar {
   transform: translateX(-50%);
 }
 
-/* Advertisements */
-.advertisement {
-  margin-block: 40px;
-  text-align: center;
-}
-.ad-label {
-  margin-bottom: 8px;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-.ad-banner-slot {
-  display: grid;
-  place-items: center;
-  width: min(728px, 100vw);
-  min-height: 90px;
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
-#adBanner {
-  display: block;
-  border: 0;
-  color-scheme: light; /* an empty frame would otherwise paint opaque white */
-}
-.ad-native {
-  min-height: 280px;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
 /* Clip wall */
 .collection {
   padding-top: 64px;
