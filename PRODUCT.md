@@ -30,7 +30,7 @@ Success, in priority order:
 1. People play and share clips.
 2. People install the desktop and Android apps.
 3. The animations and the format are preserved.
-4. Income covers the effort (Patreon, ads).
+4. Income covers the effort (Patreon).
 
 ## Positioning
 
@@ -56,8 +56,7 @@ Carozerra reverse-engineered the `.lkd` container and decodes it entirely in the
 
 - Clips are 60 frames of 256 × 64 pixels.
 - Decoding requires a browser with `DecompressionStream`.
-- User files are decoded on the device and never uploaded. The site does make network requests: Google Analytics counts visits and download clicks, and Adsterra serves ads. Copy must not imply otherwise.
-- The player must keep working when ads are blocked.
+- User files are decoded on the device and never uploaded. The site does make network requests: Google Analytics counts visits and download clicks. Copy must not imply otherwise.
 - Carozerra stays free and open source (MIT). No paywall, license keys or paid tier.
 - The Pioneer photography is not original work and is not covered by the MIT license.
 
@@ -87,11 +86,11 @@ There are no testimonials, press mentions, user counts or benchmarks on hand. Do
 
 ## Product Principles
 
-1. **Playback comes first.** Visitors can watch immediately; project information, downloads, support and ads never compete with the player.
+1. **Playback comes first.** Visitors can watch immediately; project information, downloads, support never compete with the player.
 2. **Make clips easy to take away.** Sharing is the top measure of success, so export is a core feature.
 3. **Stay faithful to the source.** Show the real files on the real hardware, and label cosmetic effects such as glow as effects.
-4. **State limits plainly.** Betas, untested hardware, tracking and ads are disclosed.
-5. **Free stays free.** Income comes from optional support and ads, never from locking features.
+4. **State limits plainly.** Betas, untested hardware, tracking are disclosed.
+5. **Free stays free.** Income comes from optional support, never from locking features.
 
 ## Accessibility & Inclusion
 

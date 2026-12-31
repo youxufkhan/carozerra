@@ -12,10 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Web player: search and share metadata — a canonical URL, Open Graph/Twitter card tags with a 1200×630 preview image (`og.jpg`), schema.org JSON-LD (web app, desktop/Android apps, author), a favicon, `robots.txt`, and `sitemap.xml`.
 - Web player: a footer note that Carozerra is free, open source (MIT), and an unofficial fan project not affiliated with Pioneer.
-- Web player: Adsterra advertisements — one banner below the player and a native unit below About, each loaded only as it nears the viewport. The privacy note now says so, and the player keeps working if ads are blocked.
 
 - Web player: controls on the stereo photo work: presets 1–6, AUDIO, FUNC, OPEN, SRC, ENT, the navigation ring, and the left knob, which steps through frames.
 - Web player: `.lkd` files can be dropped anywhere on the page, and exports show a progress bar.
+
+### Removed
+- Web player: all advertisements. The page no longer loads any third-party ad scripts.
 
 ### Changed
 - Web player: new night-studio design. The playing clip lights the stereo in WebGL, the photo tilts in 3D, and the type is now Mona Sans. With reduced motion turned on, clips start paused.

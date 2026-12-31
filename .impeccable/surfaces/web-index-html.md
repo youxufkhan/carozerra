@@ -9,7 +9,7 @@ related_targets: []
 
 **Mode:** experience. **Scope:** full redesign of the single page; all features, facts and links stay.
 **Audience and job:** audiophiles and nostalgic Pioneer fans; operate the stereo and watch the animations, then browse, open files and export.
-**Fixed by the user:** the Pioneer photo with the animation on its display; one banner ad directly below the player and one native ad below About; the Support button as the strongest-colored header control.
+**Fixed by the user:** the Pioneer photo with the animation on its display; the Support button as the strongest-colored header control.
 **User steer:** dark night mood, premium; "Night studio" world, "Floating" version; no controls cut out of the stereo photo on phones; must look good and run smoothly on phones.
 **Open:** the clips have no sound, so no volume or mute control is shown as working.
 
